@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx
+  labels: 
+    purpose: practice
+spec:
+  replicas: {{ Values.Deployment.replicas }}
+  selector:
+    matchLabels:
+      purpose: practice
+    template:
+      metadata:
+        labels:
+          purpose: practice
+      spec:
+      containers:
+      - name: nginx
+        image: {{ .Values.Deployment.imageName }}
+
+

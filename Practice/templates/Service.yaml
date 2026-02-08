@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: Service-nginx-helm
+  labels:
+    name: Helm-service-nginx
+    purpose: practice
+spec:
+  selector:
+    purpose: practice
+  ports:
+  - protocol: TCP
+    port: 8080
+    targetPort: {{ .Values.Service.targetPort }}
